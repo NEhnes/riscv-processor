@@ -1,0 +1,242 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/nathan/riscv
+vdecode
+Z1 DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+Z2 DXx4 work 8 risc_pkg 0 22 ORZ;UB331^TWA1LQS<:QT1
+DXx4 work 14 decode_sv_unit 0 22 ?Ga@5zJzzZ=bfORQnhTDT3
+Z3 !s110 1795120424
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+r1
+!s85 0
+!i10b 1
+!s100 Qd3XDYoAh^W;A=ROga>TA0
+I:a_zN^fcC5C<hHZE=G@=B3
+!s105 decode_sv_unit
+S1
+R0
+Z5 w1795114453
+Z6 8/home/nathan/riscv/decode.sv
+Z7 F/home/nathan/riscv/decode.sv
+!i122 4
+L0 6 22
+Z8 OV;L;2020.1;71
+31
+Z9 !s108 1795120424.000000
+Z10 !s107 /home/nathan/riscv/decode.sv|
+Z11 !s90 -reportprogress|300|-work|work|/home/nathan/riscv/decode.sv|
+!i113 1
+Z12 o-work work
+Z13 tCvgOpt 0
+Xdecode_sv_unit
+R1
+R2
+R3
+V?Ga@5zJzzZ=bfORQnhTDT3
+r1
+!s85 0
+!i10b 1
+!s100 1GWWCn<Y<aNla9Wb16Z]B3
+I?Ga@5zJzzZ=bfORQnhTDT3
+!i103 1
+S1
+R0
+R5
+R6
+R7
+!i122 4
+Z14 L0 4 0
+R8
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+vfetch
+R1
+R3
+!i10b 1
+!s100 :LTjnS069zHDSi6ShCToU2
+Z15 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I8V>?_iUQdZ@=N]a9iTe_=2
+R4
+S1
+R0
+w1795114450
+8/home/nathan/riscv/fetch.sv
+F/home/nathan/riscv/fetch.sv
+!i122 5
+L0 5 16
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/nathan/riscv/fetch.sv|
+!s90 -reportprogress|300|-work|work|/home/nathan/riscv/fetch.sv|
+!i113 1
+R12
+R13
+vinstruction_memory
+R1
+R3
+!i10b 1
+!s100 ;ZiSRYI0i_[3TENY]_b<12
+R15
+IXlP]63Zd=Y`glAaCZhZ`I0
+R4
+S1
+R0
+w1795114445
+8/home/nathan/riscv/instruction_memory.sv
+F/home/nathan/riscv/instruction_memory.sv
+!i122 6
+L0 5 21
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/nathan/riscv/instruction_memory.sv|
+!s90 -reportprogress|300|-work|work|/home/nathan/riscv/instruction_memory.sv|
+!i113 1
+R12
+R13
+vregister_file
+R1
+R3
+!i10b 1
+!s100 hAP__CeeMnl1[P1m<V<3C2
+R15
+IGzfZCV7f8M[RTo59nY=lh1
+R4
+S1
+R0
+w1795114456
+8/home/nathan/riscv/register_file.sv
+F/home/nathan/riscv/register_file.sv
+!i122 0
+L0 5 26
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/nathan/riscv/register_file.sv|
+!s90 -reportprogress|300|-work|work|/home/nathan/riscv/register_file.sv|
+!i113 1
+R12
+R13
+Xrisc_pkg
+R1
+R3
+!i10b 1
+!s100 OANIdRF_e;]2zmQo9bjze2
+R15
+IORZ;UB331^TWA1LQS<:QT1
+VORZ;UB331^TWA1LQS<:QT1
+S1
+R0
+w1795114479
+8/home/nathan/riscv/risc_pkg.sv
+F/home/nathan/riscv/risc_pkg.sv
+!i122 1
+R14
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/nathan/riscv/risc_pkg.sv|
+!s90 -reportprogress|300|-work|work|/home/nathan/riscv/risc_pkg.sv|
+!i113 1
+R12
+R13
+vtest_bench
+R1
+!s110 1795308507
+!i10b 1
+!s100 GF?W:LHEI5WTdD91Ml_oZ3
+R15
+IDg8?B1@>Lk]0]LDKVhnLn1
+R4
+S1
+R0
+w1795119709
+8/home/nathan/riscv/test_bench.sv
+F/home/nathan/riscv/test_bench.sv
+!i122 7
+L0 1 38
+R8
+r1
+!s85 0
+31
+!s108 1795308507.000000
+!s107 /home/nathan/riscv/test_bench.sv|
+!s90 -reportprogress|300|-work|work|/home/nathan/riscv/test_bench.sv|
+!i113 1
+R12
+R13
+vtop
+R1
+R2
+DXx4 work 11 top_sv_unit 0 22 SXXU:^<fHhK=K7i9FI=0Y1
+R3
+R4
+r1
+!s85 0
+!i10b 1
+!s100 4_e[C[F[M=UVRcjhogm_;2
+IA_Rj02:H;RA?b:`>[iTgN2
+!s105 top_sv_unit
+S1
+R0
+Z16 w1795114471
+Z17 8/home/nathan/riscv/top.sv
+Z18 F/home/nathan/riscv/top.sv
+!i122 3
+L0 7 10
+R8
+31
+R9
+Z19 !s107 /home/nathan/riscv/top.sv|
+Z20 !s90 -reportprogress|300|-work|work|/home/nathan/riscv/top.sv|
+!i113 1
+R12
+R13
+Xtop_sv_unit
+R1
+R2
+R3
+VSXXU:^<fHhK=K7i9FI=0Y1
+r1
+!s85 0
+!i10b 1
+!s100 M[UGhk0JU8DNDYPdeIBJ_3
+ISXXU:^<fHhK=K7i9FI=0Y1
+!i103 1
+S1
+R0
+R16
+R17
+R18
+!i122 3
+L0 5 0
+R8
+31
+R9
+R19
+R20
+!i113 1
+R12
+R13
