@@ -17,7 +17,7 @@ module instruction_memory #(
   logic [DATA_WIDTH-1:0] mem [0:(2**ADDR_WIDTH)-1];
 
   initial begin
-	$readmemh("machine_code.mem", mem); // Initialize ROM with data from memory.list file
+	$readmemh("find_maximum_in_array_machine_code.mem", mem); // Initialize ROM with data from memory.list file
   end
   
   // --------------------------------------------------------
@@ -30,11 +30,12 @@ module instruction_memory #(
         mem[imem_addr],
         mem[imem_addr + 1],
         mem[imem_addr + 2],
-        mem[imem_addr + 3],
+        mem[imem_addr + 3]
       };
     end else begin
       imem_data = 32'd0;
     end
+  end
 
 endmodule
 

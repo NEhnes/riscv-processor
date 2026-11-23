@@ -35,11 +35,9 @@ module register_file (
       integer i;
       for (i = 0; i < 32; i = i+1) 
         regs[i] <= 32'd0;
-      end else if (rf_wr_en && (rd_addr != 5'd0)) begin
-        regs[rd_addr] <= wr_data;
-      end
+    end else if (rf_wr_en && (rd_addr != 5'd0)) begin
+      regs[rd_addr] <= wr_data;
     end
-  
   end
   
   // --------------------------------------------------------

@@ -35,7 +35,7 @@ module alu (
     
     case (alu_op)
       ADD  : alu_res = alu_a + alu_b;
-      SUB  : alu_red = alu_a - alu_b;
+      SUB  : alu_res = alu_a - alu_b;
       
       SLL  : alu_res = alu_a << alu_b[4:0];
       SRL  : alu_res = alu_a >> alu_b[4:0];

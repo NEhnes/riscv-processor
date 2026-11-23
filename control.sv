@@ -21,8 +21,8 @@ module control (
   output logic        pc_sel,
   output logic        op1_sel,
   output logic        op2_sel,
-  output alu_op_t	  alu_op,
-  output wb_src_t	  rf_wr_data_sel,
+  output alu_op_t     alu_op,
+  output wb_src_t     rf_wr_data_sel,
   output logic        dmem_req,
   output mem_size_t   dmem_size,
   output logic        dmem_wr_en,
@@ -77,14 +77,20 @@ module control (
     ctrl_i.alu_src_b_select = 1'b1;
     
     case (opcode_i)
-      R_ADDI  : ctrl_i.alu_op = ADD;
-      R_ANDI  : ctrl_i.alu_op = AND;
-      R_ORI   : ctrl_i.alu_op = OR;
-      R_XORI  : ctrl_i.alu_op = XOR;
-      R_SLLI  : ctrl_i.alu_op = SLL;
-      R_SRLI_SRAI  : ctrl_i.alu_op = funct7_bit5 ? SRA : SRL;
-      R_SLTI  : ctrl_i.alu_op = SLT;
-      R_SLTIU : ctrl_i.alu_op = SLTU;
+      I_ADDI  : ctrl_i.alu_op = ADD;
+      I_ANDI  : ctrl_i.alu_op = AND;
+      I_ORI   : ctrl_i.alu_op = OR;
+      I_XORI  : ctrl_i.alu_op = XOR;
+      I_SLLI  : ctrl_i.alu_op = SLL;
+      I_SRLI_SRAI  : ctrl_i.alu_op = funct7_bit5 ? SRA : SRL;
+      I_SLTI  : ctrl_i.alu_op = SLT;
+      I_SLTIU : ctrl_i.alu_op = SLTU;
+      
+      I_LB    : {ctrl_i.mem_valid, ctrl_i.mem_size, ctrl_i.wb_src, ctrl_i.load_zero_extend} = {1'b1, BYTE, WB_SRC_MEM, 1'b0};
+      I_LH    : {ctrl_i.mem_valid, ctrl_i.mem_size, ctrl_i.wb_src, ctrl_i.load_zero_extend} = {1'b1, HALF_WORD, WB_SRC_MEM, 1'b0};
+      I_LW    : {ctrl_i.mem_valid, ctrl_i.mem_size, ctrl_i.wb_src, ctrl_i.load_zero_extend} = {1'b1, WORD, WB_SRC_MEM, 1'b0};
+      I_LBU   : {ctrl_i.mem_valid, ctrl_i.mem_size, ctrl_i.wb_src, ctrl_i.load_zero_extend} = {1'b1, BYTE, WB_SRC_MEM, 1'b1};
+      I_LHU   : {ctrl_i.mem_valid, ctrl_i.mem_size, ctrl_i.wb_src, ctrl_i.load_zero_extend} = {1'b1, HALF_WORD, WB_SRC_MEM, 1'b1};
     endcase
     
     // jalr
@@ -183,7 +189,5 @@ module control (
   assign dmem_size                 = ctrl.mem_size;
   assign dmem_zero_extend          = ctrl.load_zero_extend;
   assign rf_wr_en                  = ctrl.rf_write_enable;
-  
-    
   
 endmodule

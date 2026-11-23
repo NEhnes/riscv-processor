@@ -33,7 +33,8 @@ module branch_control (
       B_BLT  : taken = (a_signed < b_signed);
       B_BGE  : taken = (a_signed >= b_signed);
       B_BLTU : taken = (opr_a < opr_b);
-      B_BLT  : taken = (opr_a >= opr_b); 
+      B_BGEU : taken = (opr_a >= opr_b); 
+      default: taken = 1'b0;
     endcase
   end
   

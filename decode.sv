@@ -41,7 +41,7 @@ module decode(
   assign funct3   = instruction[14:12];
   assign rs1_addr = instruction[19:15];
   assign rs2_addr = instruction[24:20];
-  assign funct7   = instruction[32:25];
+  assign funct7   = instruction[31:25];
   
   // --------------------------------------------------------
   // Immediate extractions by instruction type
@@ -50,24 +50,32 @@ module decode(
   assign imm_i_type = {{20{instruction[31]}}, instruction[31:20]};
   assign imm_s_type = {{21{instruction[31]}}, instruction[30:25], instruction[11:7]};
   assign imm_b_type = {{20{instruction[31]}}, instruction[7], instruction[30:25], instruction[11:8], 1'b0};
-  assign imm_u_type = {instruction[31:12] 12'b0};
+  assign imm_u_type = {instruction[31:12], 12'b0};
   assign imm_j_type = {{12{instruction[31]}}, instruction[19:12], instruction[20], instruction[30:21], 1'b0};
   
   // --------------------------------------------------------
   // Instruction type by opcode
   // --------------------------------------------------------
-  
-  case (opcode)
-    OPCODE_R_TYPE  r_type = 1'b1;
-    OPCODE_I_LOAD,
-    OPCODE_I_ALU,
-    OPCODE_I_JALR  i_type = 1'b1;
-    OPCODE_S_TYPE  s_type = 1'b1;
-    OPCODE_B_TYPE  b_type = 1'b1;
-    OPCODE_LUI,
-    OPCODE_AUIPC   u_type = 1'b1;
-    OPCODE_JAL     j_type = 1'b1;
-  endcase
+  always_comb begin
+    r_type = 1'b0;
+    i_type = 1'b0;
+    s_type = 1'b0;
+    b_type = 1'b0;
+    u_type = 1'b0;
+    j_type = 1'b0;
+    
+    case (opcode)
+      OPCODE_R_TYPE : r_type = 1'b1;
+      OPCODE_I_LOAD,
+      OPCODE_I_ALU,
+      OPCODE_I_JALR : i_type = 1'b1;
+      OPCODE_S_TYPE : s_type = 1'b1;
+      OPCODE_B_TYPE : b_type = 1'b1;
+      OPCODE_LUI,
+      OPCODE_AUIPC  : u_type = 1'b1;
+      OPCODE_JAL    : j_type = 1'b1;
+    endcase
+  end
   
   // --------------------------------------------------------
   // Immediate selection

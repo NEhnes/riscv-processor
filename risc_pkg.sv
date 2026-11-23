@@ -16,7 +16,7 @@ package risc_pkg;
     OPCODE_B_TYPE  = 7'h63,
     OPCODE_LUI     = 7'h37,
     OPCODE_AUIPC   = 7'h17,
-    OPCODE_JAL     = 7'h6F,
+    OPCODE_JAL     = 7'h6F
   } opcode_t;
 
 
@@ -44,7 +44,7 @@ package risc_pkg;
 
   typedef enum logic [1:0] {
     BYTE      = 2'b00,
-    HALF_WORD = 1'b01,
+    HALF_WORD = 2'b01,
     WORD      = 2'b11
   } mem_size_t;
   
@@ -90,9 +90,8 @@ package risc_pkg;
     I_LB    = 4'h0,
     I_LH    = 4'h1,
     I_LW    = 4'h2,
-    I_LBU   = 4'h3,
-    I_LHU   = 4'h4,
-    I_LB    = 4'h5,
+    I_LBU   = 4'h4,
+    I_LHU   = 4'h5,
     I_ADDI  = 4'h8,
     I_SLTI  = 4'hA,
     I_SLTIU = 4'hB,
@@ -100,7 +99,7 @@ package risc_pkg;
     I_ORI   = 4'hE,
     I_ANDI  = 4'hF,
     I_SLLI  = 4'h9,
-    I_SRLL_SRAI   = 4'hD // shared funct3
+    I_SRLI_SRAI   = 4'hD // shared funct3
   } i_type_instr_t;
   
 
@@ -122,7 +121,7 @@ package risc_pkg;
   typedef enum logic [1:0] {
     WB_SRC_ALU = 2'b00,
     WB_SRC_MEM = 2'b01,
-    WB_SRM_IMM = 2'b10,
+    WB_SRC_IMM = 2'b10,
     WB_SRC_PC  = 2'b11
   } wb_src_t;
  
@@ -143,7 +142,7 @@ package risc_pkg;
     logic       alu_src_b_select; // 1 = imm, 0 = rs2
     wb_src_t    wb_src;           // write back data src
     alu_op_t    alu_op;           // select alu op
- 
+  } control_t;
 
 endpackage
 

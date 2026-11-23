@@ -41,7 +41,7 @@ module top #(
   logic [6:0]  funct7;
   
   logic [4:0]  rs1_addr, rs2_addr, rd_addr;
-  logic [31:0] rs1_data, r2s_data, wr_data;
+  logic [31:0] rs1_data, rs2_data, wr_data;
   logic [31:0] immediate;
   
   logic        r_type, i_type, s_type, b_type, u_type, j_type;
@@ -78,6 +78,16 @@ module top #(
   
   // --------------------------------------------------------
   // Instruction memory
+  // --------------------------------------------------------
+  instruction_memory u_instruction_memory (
+    .imem_req      (imem_req),
+    .imem_addr     (imem_addr),
+    .imem_data     (imem_data)
+  );
+  
+  
+  // --------------------------------------------------------
+  // Fetch
   // --------------------------------------------------------
   fetch u_fetch (
     .clk          (clk),
@@ -156,7 +166,7 @@ module top #(
     
     .dmem_req         (dmem_req),
     .dmem_size        (dmem_size),
-    .dmem_wr_en       (dmem_req_en),
+    .dmem_wr_en       (dmem_wr_en),
     .dmem_zero_extend (dmem_zero_extend),
     .rf_wr_en         (rf_wr_en)
   );
@@ -165,8 +175,8 @@ module top #(
   // Branch control
   // --------------------------------------------------------
   branch_control u_branch_control (
-    .opr_a        (opr_a),
-    .opr_b        (opr_b),
+    .opr_a        (rs1_data),
+    .opr_b        (rs2_data),
     .is_b_type    (b_type),
     .funct3       (funct3),
     .branch_taken (branch_taken)
@@ -176,7 +186,7 @@ module top #(
   // ALU
   // --------------------------------------------------------
   assign alu_a = op1_sel ? pc         : rs1_data;
-  assign alu_b = op1_sel ? pc         : rs2_data;
+  assign alu_b = op2_sel ? immediate  : rs2_data;
   
   alu u_alu (
     .alu_a   (alu_a),
@@ -195,7 +205,7 @@ module top #(
     .clk              (clk),
     .dmem_req         (dmem_req),
     .dmem_wr_en       (dmem_wr_en),
-    .dmem_data_size   (dmem_data_size),
+    .dmem_data_size   (dmem_size),
     .dmem_addr        (dmem_addr),
     .dmem_wr_data     (dmem_wr_data),
     .dmem_zero_extend (dmem_zero_extend),
